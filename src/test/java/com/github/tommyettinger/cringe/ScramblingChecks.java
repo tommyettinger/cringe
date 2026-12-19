@@ -148,13 +148,36 @@ public class ScramblingChecks {
         return x;
     }
 
+    /**
+     * A 2-round mixer with the lowest bias (as measured by hash-prospector) of any 2-round function.
+     * Has no fixed-points.
+     * <br>
+     * {@code exact bias: 0.020228232477912965}
+     *
+     * @param x any int
+     * @return a different int than x
+     */
     public static int scrambleIntDoubleQoaRotate(int x) {
         x ^= x >>> 15;
-        x += (x * x) | 0x00000afd;
-        x ^= ((x << 12) | (x >>> 20)) ^ ((x << 19) | (x >>> 13));
-        x += (x * x) | 0x00000bad;
-        x ^= ((x << 19) | (x >>> 13)) ^ ((x << 14) | (x >>> 18));
+        x += x * x | 2813;
+        x ^= (x << 12 | x >>> 20) ^ (x << 19 | x >>> 13);
+        x += x * x | 2989;
+        x ^= (x << 14 | x >>> 18) ^ (x << 19 | x >>> 13);
         return x;
+    }
+
+    /**
+     * Has one fixed-point, 0x4C475D4D .
+     *
+     * @param x any int
+     * @return
+     */
+    public static int scrambleIntTriple32Inc(int x){
+        ++x;
+        x = (x ^ x >>> 17) * 0xed5ad4bb;
+        x = (x ^ x >>> 11) * 0xac4c1b51;
+        x = (x ^ x >>> 15) * 0x31848bab;
+        return x ^ x >>> 14;
     }
 
     public static int badScramble7(int x) {
@@ -1020,12 +1043,28 @@ public class ScramblingChecks {
      * No fixed-points.
      * @param args
      */
-    public static void main(String[] args) {
+    public static void mainIntDoubleQoaRotate(String[] args) {
         int idx = 0;
         for (int i = 0; i < 16; i++) {
             for (int j = 0; j < 0x10000000; j++) {
                 if (idx == (scrambleIntDoubleQoaRotate(idx)))
                     System.err.printf("0x%08X is a fixed-point for scrambleIntDoubleQoaRotate().\n", idx);
+                idx++;
+            }
+        }
+    }
+
+    /**
+     * 0x4C475D4D is a fixed-point for scrambleIntTriple32Inc().
+     *
+     * @param args
+     */
+    public static void main(String[] args) {
+        int idx = 0;
+        for (int i = 0; i < 16; i++) {
+            for (int j = 0; j < 0x10000000; j++) {
+                if (idx == (scrambleIntTriple32Inc(idx)))
+                    System.err.printf("0x%08X is a fixed-point for scrambleIntTriple32Inc().\n", idx);
                 idx++;
             }
         }

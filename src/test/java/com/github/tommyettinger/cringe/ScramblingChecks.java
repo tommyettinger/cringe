@@ -149,7 +149,7 @@ public class ScramblingChecks {
     }
 
     /**
-     * A 2-round mixer with the lowest bias (as measured by hash-prospector) of any 2-round function.
+     * A 2-round mixer with almost the lowest bias (as measured by hash-prospector) of any 2-round function.
      * Has no fixed-points.
      * <br>
      * {@code exact bias: 0.020228232477912965}
@@ -162,6 +162,24 @@ public class ScramblingChecks {
         x += x * x | 2813;
         x ^= (x << 12 | x >>> 20) ^ (x << 19 | x >>> 13);
         x += x * x | 2989;
+        x ^= (x << 14 | x >>> 18) ^ (x << 19 | x >>> 13);
+        return x;
+    }
+
+    /**
+     * A 2-round mixer with the lowest bias (as measured by hash-prospector) of any 2-round function.
+     * Has one fixed-point, 0x5C853EC1 .
+     * <br>
+     * {@code exact bias: 0.019965318640376234}
+     *
+     * @param x any int
+     * @return any int
+     */
+    public static int scrambleIntRandomize5(int x) {
+        x ^= x >>> 15;
+        x += x * x | 0x2ff3;
+        x ^= (x << 12 | x >>> 20) ^ (x << 19 | x >>> 13);
+        x += x * x | 0x31a3;
         x ^= (x << 14 | x >>> 18) ^ (x << 19 | x >>> 13);
         return x;
     }
@@ -1123,12 +1141,28 @@ public class ScramblingChecks {
      *
      * @param args
      */
-    public static void main(String[] args) {
+    public static void mainIntRandomize1(String[] args) {
         int idx = 0;
         for (int i = 0; i < 16; i++) {
             for (int j = 0; j < 0x10000000; j++) {
                 if (idx == (scrambleIntRandomize1(idx)))
                     System.err.printf("0x%08X is a fixed-point for scrambleIntRandomize1().\n", idx);
+                idx++;
+            }
+        }
+    }
+
+    /**
+     * 0x5C853EC1 is a fixed-point for scrambleIntRandomize5().
+     *
+     * @param args
+     */
+    public static void main(String[] args) {
+        int idx = 0;
+        for (int i = 0; i < 16; i++) {
+            for (int j = 0; j < 0x10000000; j++) {
+                if (idx == (scrambleIntRandomize5(idx)))
+                    System.err.printf("0x%08X is a fixed-point for scrambleIntRandomize5().\n", idx);
                 idx++;
             }
         }

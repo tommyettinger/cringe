@@ -181,6 +181,20 @@ public class ScramblingChecks {
     }
 
     /**
+     * The randomize1Int(int) method from digital.
+     * <br>
+     * Has one fixed-point, 0 .
+     *
+     * @param x any int
+     * @return any int
+     */
+    public static int scrambleIntRandomize1(int x){
+        x = (x ^ x >>> 16) * 0x30fcd54d;
+        x = (x ^ x >>> 15) * 0xd1ca34d7;
+        return x ^ x >>> 15;
+    }
+
+    /**
      * The randomize2Int(int) method from digital.
      * <br>
      * Has one fixed-point, 0x5C94D0A1 .
@@ -1092,12 +1106,29 @@ public class ScramblingChecks {
      *
      * @param args
      */
-    public static void main(String[] args) {
+    public static void mainIntRandomize2(String[] args) {
         int idx = 0;
         for (int i = 0; i < 16; i++) {
             for (int j = 0; j < 0x10000000; j++) {
                 if (idx == (scrambleIntRandomize2(idx)))
                     System.err.printf("0x%08X is a fixed-point for scrambleIntRandomize2().\n", idx);
+                idx++;
+            }
+        }
+    }
+
+    /**
+     * Only 0 is a fixed-point.
+     * 0x00000000 is a fixed-point for scrambleIntRandomize1().
+     *
+     * @param args
+     */
+    public static void main(String[] args) {
+        int idx = 0;
+        for (int i = 0; i < 16; i++) {
+            for (int j = 0; j < 0x10000000; j++) {
+                if (idx == (scrambleIntRandomize1(idx)))
+                    System.err.printf("0x%08X is a fixed-point for scrambleIntRandomize1().\n", idx);
                 idx++;
             }
         }

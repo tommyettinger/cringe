@@ -148,6 +148,15 @@ public class ScramblingChecks {
         return x;
     }
 
+    public static int scrambleIntDoubleQoaRotate(int x) {
+        x ^= x >>> 15;
+        x += (x * x) | 0x00000afd;
+        x ^= ((x << 12) | (x >>> 20)) ^ ((x << 19) | (x >>> 13));
+        x += (x * x) | 0x00000bad;
+        x ^= ((x << 19) | (x >>> 13)) ^ ((x << 14) | (x >>> 18));
+        return x;
+    }
+
     public static int badScramble7(int x) {
         x ^= x >>> 1;
         x = Compatibility.imul(x, 3);
@@ -836,7 +845,7 @@ public class ScramblingChecks {
      *
      * @param args
      */
-    public static void main(String[] args){
+    public static void mainClzSum(String[] args){
         int sum = 0;
         int idx = 0;
         for (int i = 0; i < 16; i++) {
@@ -1002,6 +1011,21 @@ public class ScramblingChecks {
             for (int j = 0; j < 0x10000000; j++) {
                 if (idx == (scrambleIntHornLikeB(idx)))
                     System.err.printf("0x%08X is a fixed-point for scrambleIntHornLikeB().\n", idx);
+                idx++;
+            }
+        }
+    }
+
+    /**
+     * No fixed-points.
+     * @param args
+     */
+    public static void main(String[] args) {
+        int idx = 0;
+        for (int i = 0; i < 16; i++) {
+            for (int j = 0; j < 0x10000000; j++) {
+                if (idx == (scrambleIntDoubleQoaRotate(idx)))
+                    System.err.printf("0x%08X is a fixed-point for scrambleIntDoubleQoaRotate().\n", idx);
                 idx++;
             }
         }

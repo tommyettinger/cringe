@@ -170,7 +170,7 @@ public class ScramblingChecks {
      * Has one fixed-point, 0x4C475D4D .
      *
      * @param x any int
-     * @return
+     * @return any int
      */
     public static int scrambleIntTriple32Inc(int x){
         ++x;
@@ -179,6 +179,23 @@ public class ScramblingChecks {
         x = (x ^ x >>> 15) * 0x31848bab;
         return x ^ x >>> 14;
     }
+
+    /**
+     * The randomize2Int(int) method from digital.
+     * <br>
+     * Has one fixed-point, 0x5C94D0A1 .
+     *
+     * @param x any int
+     * @return any int
+     */
+    public static int scrambleIntRandomize2(int x){
+        x ^= x >>> 17;
+        x += (x * x) | 0x14f3;
+        x ^= x >>> 18;
+        x += (x * x) | 0x1a1;
+        return x ^ x >>> 13;
+    }
+
 
     public static int badScramble7(int x) {
         x ^= x >>> 1;
@@ -1059,12 +1076,28 @@ public class ScramblingChecks {
      *
      * @param args
      */
-    public static void main(String[] args) {
+    public static void mainIntTriple32Inc(String[] args) {
         int idx = 0;
         for (int i = 0; i < 16; i++) {
             for (int j = 0; j < 0x10000000; j++) {
                 if (idx == (scrambleIntTriple32Inc(idx)))
                     System.err.printf("0x%08X is a fixed-point for scrambleIntTriple32Inc().\n", idx);
+                idx++;
+            }
+        }
+    }
+
+    /**
+     * 0x5C94D0A1 is a fixed-point for scrambleIntRandomize2().
+     *
+     * @param args
+     */
+    public static void main(String[] args) {
+        int idx = 0;
+        for (int i = 0; i < 16; i++) {
+            for (int j = 0; j < 0x10000000; j++) {
+                if (idx == (scrambleIntRandomize2(idx)))
+                    System.err.printf("0x%08X is a fixed-point for scrambleIntRandomize2().\n", idx);
                 idx++;
             }
         }

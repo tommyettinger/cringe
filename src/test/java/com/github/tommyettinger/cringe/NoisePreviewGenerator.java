@@ -41,14 +41,24 @@ import static com.github.tommyettinger.cringe.ContinuousNoise.*;
  */
 public class NoisePreviewGenerator extends ApplicationAdapter {
 
-    private static final boolean ACTUALLY_RENDER_GIF = false;
-    private static final boolean ACTUALLY_RENDER_PNG_1D = false;
-    private static final boolean ACTUALLY_RENDER_PNG = false;
-    private static final boolean ACTUALLY_RENDER_SLICES = true;
+    private static final boolean ACTUALLY_RENDER_GIF = true;
+    private static final boolean ACTUALLY_RENDER_PNG_1D = true;
+    private static final boolean ACTUALLY_RENDER_PNG = true;
+    private static final boolean ACTUALLY_RENDER_SLICES = false;
 
     RawNoise[] noises =
             new RawNoise[]{
-                    new CellularNoise(1),
+                    new CellularNoise(1, CellularNoise.NoiseType.CELL_VALUE),
+                    new CellularNoise(1, CellularNoise.NoiseType.NOISE_LOOKUP),
+                    new CellularNoise(1, CellularNoise.NoiseType.DISTANCE),
+                    new CellularNoise(1, CellularNoise.NoiseType.DISTANCE_2),
+                    new CellularNoise(1, CellularNoise.NoiseType.DISTANCE_2_ADD),
+                    new CellularNoise(1, CellularNoise.NoiseType.DISTANCE_2_SUB),
+                    new CellularNoise(1, CellularNoise.NoiseType.DISTANCE_2_MUL),
+                    new CellularNoise(1, CellularNoise.NoiseType.DISTANCE_2_DIV),
+                    new CellularNoise(1, CellularNoise.NoiseType.DISTANCE_VALUE),
+                    new CyclicNoise(1, 1),
+                    new CyclicNoise(1, 2),
                     new CyclicNoise(1, 3),
                     new FoamNoise(1),
                     new HoneyNoise(1),
@@ -57,6 +67,8 @@ public class NoisePreviewGenerator extends ApplicationAdapter {
                     new PerlinNoise(1),
                     new PerlueNoise(1),
                     new SimplexNoise(1),
+                    new SorbetNoise(1, 1),
+                    new SorbetNoise(1, 2),
                     new SorbetNoise(1, 3),
                     new ValueNoise(1),
             };
@@ -69,8 +81,8 @@ public class NoisePreviewGenerator extends ApplicationAdapter {
     private float freq = 0x1p-4f;
     private final ContinuousNoise noise = new ContinuousNoise(noises[noiseIndex], 1, freq, FBM, octaves);
 
-//    private static final int width = 512, height = 512;
-    private static final int width = 256, height = 256;
+    private static final int width = 128, height = 128;
+//    private static final int width = 256, height = 256;
 
     private Viewport view;
 
